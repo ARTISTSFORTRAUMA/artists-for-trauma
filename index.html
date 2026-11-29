@@ -515,6 +515,10 @@ nav.main .menubtn{display:none;font:700 1.05rem var(--head);padding:9px 14px;bor
 .fdonate:hover{background:var(--pink);color:#000 !important}
 @media (max-width:1000px){.fcols{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fcols{grid-template-columns:1fr 1fr}}
+.yintro-x{text-align:center;max-width:60ch;margin:-12px auto clamp(28px,3vw,40px);font-size:1.2rem}.ygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}@media (max-width:860px){.ygrid{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ygrid{grid-template-columns:1fr}}.yv{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none}.yph{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#000}.yph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.yv:hover .yph img{transform:scale(1.04)}.ypl{position:absolute;left:12px;bottom:12px;width:48px;height:48px;background:#f466b4;display:grid;place-items:center}.ypl:after{content:"";border-left:15px solid #000;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}.yv b{margin-top:8px;font:700 1.3rem/1.05 var(--head,"gotham-condensed",sans-serif)}.yv small{color:#555;font-size:1rem}
+.yfeat{display:block;color:inherit;text-decoration:none;margin:0 0 clamp(32px,4vw,56px)}.yfeat .yph{aspect-ratio:16/9}.yfeat b{display:block;margin-top:12px;font:700 clamp(1.6rem,3vw,2.4rem)/1 var(--head,"gotham-condensed",sans-serif)}.yfeat small{color:#555;font-size:1.1rem}
+.yfeats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:0 0 clamp(32px,4vw,56px)}.yfeats .yfeat{margin:0}.yfeat .ypl{top:12px;bottom:auto}@media (max-width:900px){.yfeats{grid-template-columns:1fr 1fr}}@media (max-width:600px){.yfeats{grid-template-columns:1fr}}
+.ybox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}.ybox[hidden]{display:none}.ybox .yin{width:min(1200px,100%);}.ybox .yfr{position:relative;aspect-ratio:16/9;background:#000}.ybox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ybox .ybar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;color:#fff}.ybox .ybar b{font:700 clamp(1.2rem,2.2vw,1.8rem)/1.1 var(--head,"gotham-condensed",sans-serif)}.ybox .yyt{background:#f466b4;color:#000;text-decoration:none;font:700 1.05rem/1 var(--head,"gotham-condensed",sans-serif);padding:12px 18px;white-space:nowrap}.ybox .yx{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
 </style>
 
 <div class="brandbar" id="brand">
@@ -582,7 +586,11 @@ new IntersectionObserver(function(e){hd.classList.toggle('stuck',!e[0].isInterse
   <section id="videos">
     <div class="wrap rule pink">
       <div class="head"><div><span class="eyebrow">AFT Films</span><h2>Videos</h2><p>In their own words: Survivors, Thrivers and Difference Makers share how creativity carried them forward. Press play on a story.</p></div><a class="more" href="/videos/">All videos</a></div>
-      <div class="vwall" id="vwall"></div>
+      <div class="yfeats"><a class="yfeat" href="https://www.youtube.com/watch?v=CVe-ESfimYw" target="_blank" rel="noopener"><div class="yph"><img src="/images/yt_shepard.jpg" alt="Shepard Fairey: Dear Iran, a hand holding a tulip on red"><span class="ypl" aria-hidden="true"></span></div><b>Shepard Fairey</b><small>Dear Iran</small></a>
+<a class="yfeat" href="https://www.youtube.com/watch?v=6UAyVwTaKdA" target="_blank" rel="noopener"><div class="yph"><img src="/images/yt_tommy.jpg" alt="Tommy Hollenstein: Art With Wheels, with one of his wheelchair-track paintings"><span class="ypl" aria-hidden="true"></span></div><b>Tommy Hollenstein</b><small>Art with wheels</small></a>
+<a class="yfeat" href="https://www.youtube.com/watch?v=0S-SoBKkSgo" target="_blank" rel="noopener"><div class="yph"><img src="/images/yt_solodome.jpg" alt="Solodome: Kris Cadle and Joshua Chaney seated in the Solodome chair"><span class="ypl" aria-hidden="true"></span></div><b>Solodome</b><small>Kris Cadle &amp; Joshua Chaney</small></a>
+</div>
+<p style="text-align:center;margin-top:clamp(24px,3vw,36px)"><a class="btn dark" href="/videos/">See all videos</a></p>
     </div>
   </section>
 
@@ -947,7 +955,7 @@ const VIDEOS = [
 const ARCHIVE = [];
 const vcard = ([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${vthumb(im)}" alt="${esc(n)} video still" loading="lazy"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`;
 route();
-document.getElementById('vwall').innerHTML = VIDEOS.map(([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${vthumb(im)}" alt="${esc(n)} video still"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`).join('');
+(document.getElementById('vwall')||{}).innerHTML = VIDEOS.map(([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${vthumb(im)}" alt="${esc(n)} video still"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`).join('');
 
 (() => {
   const box = document.querySelector('#donate .dbox'); if (!box) return;
@@ -991,6 +999,13 @@ start()})();
 <script>(function(){var n=document.querySelector('nav.main'),b=n&&n.querySelector('.menubtn');if(!b)return;
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
 n.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu'})});})();</script>
+<div class="ybox" id="ybox" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="yx" type="button" aria-label="Close video">&times;</button><div class="yin"><div class="yfr"></div><div class="ybar"><b></b><a class="yyt" href="#" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div></div></div>
+<script>(()=>{const box=document.getElementById('ybox'),fr=box.querySelector('.yfr'),t=box.querySelector('.ybar b'),yt=box.querySelector('.yyt');
+function close(){box.hidden=true;fr.innerHTML='';document.body.style.overflow=''}
+document.addEventListener('click',e=>{const a=e.target.closest('a.yv,a.yfeat');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const m=a.href.match(/[?&]v=([\w-]{11})/);if(!m)return;e.preventDefault();
+fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+(a.querySelector('b')?.textContent||'Video').replace(/"/g,'&quot;')+'"></iframe>';
+t.textContent=a.querySelector('b')?.textContent||'';yt.href=a.href;box.hidden=false;document.body.style.overflow='hidden';box.querySelector('.yx').focus()});
+box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.yx'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()})})();</script>
 </html>
 
 <script src="/order.js" defer></script>

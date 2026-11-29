@@ -708,11 +708,11 @@ new IntersectionObserver(function(e){hd.classList.toggle('stuck',!e[0].isInterse
   <section>
     <div class="insiderbg"><div class="wrap insider">
       <div><h2>Stay connected</h2><p>Workshops, events and survivor stories from Artists For Trauma, in your inbox.</p></div>
-      <form id="news-form">
-        <div class="field"><label for="news-name">First name</label><input id="news-name" autocomplete="given-name"></div>
-        <div class="field"><label for="news-email">Email</label><input id="news-email" type="email" autocomplete="email" required></div>
+      <form id="news-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="newsletter"><p hidden><label>Company <input name="company"></label></p>
+        <div class="field"><label for="news-name">First name</label><input id="news-name" name="first-name" autocomplete="given-name"></div>
+        <div class="field"><label for="news-email">Email</label><input id="news-email" name="email" type="email" autocomplete="email" required></div>
         <button class="btn" type="submit">Submit</button>
-        <p class="status" id="news-status" hidden>Preview only: sign-up gets connected at launch.</p>
+        <p class="status" id="news-status" hidden>Thank you! You&rsquo;re on the list.</p>
       </form>
     </div></div>
   </section>
@@ -970,7 +970,7 @@ function applyFilter(){
 }
 chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filter = b.textContent; applyFilter(); });
 applyFilter();
-document.getElementById('news-form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('news-status').hidden=false});
+document.getElementById('news-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,s=document.getElementById('news-status');fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{s.textContent=r.ok?'Thank you! You\u2019re on the list.':'Sorry, something went wrong. Please email info@artistsfortrauma.org.';s.hidden=false;if(r.ok)f.reset()}).catch(()=>{s.textContent='Sorry, something went wrong. Please email info@artistsfortrauma.org.';s.hidden=false})});
 document.getElementById('copy-em').addEventListener('click',e=>{const b=e.currentTarget;navigator.clipboard.writeText('info@artistsfortrauma.org').then(()=>{b.textContent='Copied'}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const s=getSelection();s.removeAllRanges();s.addRange(r)})});
 </script>
 <script>

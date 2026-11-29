@@ -583,8 +583,6 @@ new IntersectionObserver(function(e){hd.classList.toggle('stuck',!e[0].isInterse
     <div class="wrap rule pink">
       <div class="head"><div><span class="eyebrow">AFT Films</span><h2>Videos</h2><p>In their own words: Survivors, Thrivers and Difference Makers share how creativity carried them forward. Press play on a story.</p></div><a class="more" href="https://www.youtube.com/channel/UCGpepJ2mM5nC3VUw_9d7isQ" target="_blank" rel="noopener">YouTube channel</a></div>
       <div class="vwall" id="vwall"></div>
-      <div class="vsub"><h3>From the archive</h3><a class="btn" href="https://www.youtube.com/channel/UCGpepJ2mM5nC3VUw_9d7isQ" target="_blank" rel="noopener">See all on YouTube</a></div>
-      <div class="vwall v4" id="vwall2"></div>
     </div>
   </section>
 
@@ -934,23 +932,22 @@ function route(){
 addEventListener('hashchange', route);
 
 const vthumb = im => IMG[im] || im;
+const yti = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const VIDEOS = [
   ['solodome','Solodome','Kris Cadle & Joshua Chaney','v_solodome'],
   ['tommy-hollenstein','Tommy Hollenstein','Art in motion','v_tommy'],
   ['shepard-fairey','Shepard Fairey','Artist, OBEY GIANT','v_shepard'],
   ['page-gamboa','Page Gamboa','Part 1: Low Rider for Life and meeting Laura Sharpe','v_page'],
   ['lilian-raven','Lilian Raven','Fashion born from survival','v_lilian'],
-  ['aaron-baker','Aaron Baker','The will to rise','v_aaron']];
-const yti = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-const ARCHIVE = [
+  ['aaron-baker','Aaron Baker','The will to rise','v_aaron'],
   ['powered-by-human-spirit','Powered By Human Spirit','Trailer',yti('OjVmJFYt2gg'),'OjVmJFYt2gg'],
   ['laura-sharpe-introduction','Laura Sharpe','An introduction to Artists for Trauma',yti('po-NRS_1wj4'),'po-NRS_1wj4'],
   ['creativity-connectivity-community','Creativity. Connectivity. Community.','Artists for Trauma',yti('B9E3YFITBxI'),'B9E3YFITBxI'],
   ['fashion-show-macys','AFT Fashion Show','With Macy’s',yti('kfW9gX5Ypck'),'kfW9gX5Ypck']];
+const ARCHIVE = [];
 const vcard = ([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${vthumb(im)}" alt="${esc(n)} video still" loading="lazy"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`;
-document.getElementById('vwall2').innerHTML = ARCHIVE.map(vcard).join('');
 route();
-document.getElementById('vwall').innerHTML = VIDEOS.map(([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${IMG[im]}" alt="${esc(n)} video still"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`).join('');
+document.getElementById('vwall').innerHTML = VIDEOS.map(([id,n,s,im]) => `<a class="vcard" href="#video-${id}"><div class="ph"><img src="${vthumb(im)}" alt="${esc(n)} video still"><span class="pl" aria-hidden="true"></span></div><div><b>${esc(n)}</b><small>${esc(s)}</small></div></a>`).join('');
 
 (() => {
   const box = document.querySelector('#donate .dbox'); if (!box) return;

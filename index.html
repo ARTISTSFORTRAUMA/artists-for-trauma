@@ -412,6 +412,7 @@ header .logomark{height:64px;width:auto;object-fit:contain;border-radius:0}
 .htop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .spirit{max-width:none;margin:0;text-align:right;white-space:nowrap;font:700 clamp(2.1rem,4.4vw,4rem)/.9 var(--head);letter-spacing:-.01em;color:#000}
 .spirit span{color:#fff}
+.spirit a{color:inherit;text-decoration:none;text-decoration-thickness:3px;text-underline-offset:6px;transition:opacity .2s}.spirit a:hover{text-decoration:underline;opacity:.85}
 @media (max-width:900px){.spirit{text-align:left;white-space:normal}}
 .heroblock .wrap{position:relative}
 @media (min-width:901px){.heroblock .spirit{position:absolute;right:max(20px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}}
@@ -542,7 +543,7 @@ new IntersectionObserver(function(e){hd.classList.toggle('stuck',!e[0].isInterse
   <section class="hero">
     <div class="heroblock"><div class="wrap">
       <h1><span class="l1">Recovery</span> is an art</h1>
-      <div class="row"><b>Creativity · Connectivity · Community</b></div><p class="spirit">Powered by <span>human spirit</span><sup class="tm">TM</sup></p>
+      <div class="row"><b>Creativity · Connectivity · Community</b></div><p class="spirit"><a href="https://poweredbyhumanspirit.com/" target="_blank" rel="noopener" aria-label="Powered by human spirit (opens poweredbyhumanspirit.com)">Powered by <span>human spirit</span><sup class="tm">TM</sup></a></p>
     </div></div>
     <div class="heromedia">
       <div class="hs-s on"><picture style="display:contents"><source media="(max-width:700px)" srcset="images/hs_film_m.jpg"><img src="images/hs_film.jpg" style="object-position:50% 50%" alt="Artists for Trauma artists and survivors together on set, including Lilian Raven and Aaron Baker"></picture>

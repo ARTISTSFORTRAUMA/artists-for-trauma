@@ -211,7 +211,6 @@ for p in pages:
     kind = 'Partner pages' if is_partner else ('Old / test pages' if re.search(r'test|old|mpr3|-3/$', path) or path == '/old-home/' else 'Main pages')
     crumb = '<a class="crumb" href="/partners/">← Partners</a>' if is_partner else '<a class="crumb" href="/site-archive/">← All imported pages</a>'
     art = f'''<main class="post wide">{crumb}<h1>{html.escape(title)}</h1>
-<div class="archnote">Imported from the old artistsfortrauma.org (page first published {p["date"][:10]}). Under review before launch.</div>
 <div class="body">{body}</div></main>'''
     out = f'{SITE}{path}index.html'
     if path == '/' or os.path.exists(out) and path in ('/blog/',): continue

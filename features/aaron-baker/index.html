@@ -191,6 +191,8 @@ footer p span{color:#fff;white-space:nowrap}
 /* tighter editorial spacing */
 .story{gap:24px!important}
 .story>.g+.g,.story>.g+.wrap.wide:has(.pq.boxed),.story>.wrap.wide:has(.pq.boxed)+.g{margin-top:-18px!important}
+.afilm .wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,3vw,44px) max(5vw,16px) 0}.afilm h2{font:700 clamp(1.6rem,3vw,2.4rem)/1 var(--head,"gotham-condensed",sans-serif);margin:0 0 16px}.yfeat{display:block;color:inherit;text-decoration:none}.yph{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#000}.yph img{width:100%;height:100%;object-fit:cover;display:block}.ypl{position:absolute;left:16px;top:16px;width:64px;height:64px;background:#f466b4;display:grid;place-items:center}.ypl:after{content:"";border-left:20px solid #000;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}.yfeat small{display:block;margin-top:8px;color:#555;font-size:1rem}
+.ybox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}.ybox[hidden]{display:none}.ybox .yin{width:min(1200px,100%);}.ybox .yfr{position:relative;aspect-ratio:16/9;background:#000}.ybox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ybox .ybar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;color:#fff}.ybox .ybar b{font:700 clamp(1.2rem,2.2vw,1.8rem)/1.1 var(--head,"gotham-condensed",sans-serif)}.ybox .yyt{background:#f466b4;color:#000;text-decoration:none;font:700 1.05rem/1 var(--head,"gotham-condensed",sans-serif);padding:12px 18px;white-space:nowrap}.ybox .yx{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer}
 </style>
 
 </head>
@@ -225,6 +227,8 @@ footer p span{color:#fff;white-space:nowrap}
       <div class="ph"><img src="/features/aaron-baker/img/hero.jpg" alt="Aaron Baker in a black leather jacket, seated in his wheelchair holding a cane" style="object-position:34.5% 74%;transform-origin:34.5% 74%;transform:scale(1.12)"></div>
     </div>
   </section>
+
+  <section class="afilm"><div class="wrap"><h2>Watch the full interview</h2><a class="yfeat" href="https://www.youtube.com/watch?v=xdLKPpOSlxM" target="_blank" rel="noopener"><div class="yph"><img src="/images/yt_aaron.jpg" alt="Play the full Aaron Baker interview"><span class="ypl" aria-hidden="true"></span></div><small>23 min · Filmed &amp; edited by Per Bernal · Interview by Tattiahna Welsh</small></a></div></section>
 
   <div class="story">
     <div class="wrap col">
@@ -483,5 +487,12 @@ footer p span{color:#fff;white-space:nowrap}
 </script>
 
 <script src="/features/tune.js" defer></script>
+<div class="ybox" id="ybox" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="yx" type="button" aria-label="Close video">&times;</button><div class="yin"><div class="yfr"></div><div class="ybar"><b></b><a class="yyt" href="#" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div></div></div>
+<script>(()=>{const box=document.getElementById('ybox'),fr=box.querySelector('.yfr'),t=box.querySelector('.ybar b'),yt=box.querySelector('.yyt');
+function close(){box.hidden=true;fr.innerHTML='';document.body.style.overflow=''}
+document.addEventListener('click',e=>{const a=e.target.closest('a.yv,a.yfeat');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const m=a.href.match(/[?&]v=([\w-]{11})/);if(!m)return;e.preventDefault();
+fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+(a.querySelector('b')?.textContent||'Video').replace(/"/g,'&quot;')+'"></iframe>';
+t.textContent=a.querySelector('b')?.textContent||'';yt.href=a.href;box.hidden=false;document.body.style.overflow='hidden';box.querySelector('.yx').focus()});
+box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.yx'))close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()})})();</script>
 </body>
 </html>
